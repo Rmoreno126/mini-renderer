@@ -10,7 +10,7 @@ mod gpu;
 #[derive(Default)]
 struct App {
     window: Option<Arc<Window>>, // None until winit says we can create it
-    gpu: Option<gpu::Gpu>, // None until we have a window and can initialize the GPU
+    gpu: Option<gpu::Gpu>,       // None until we have a window and can initialize the GPU
 }
 
 impl ApplicationHandler for App {

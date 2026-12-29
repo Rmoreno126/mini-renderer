@@ -10,7 +10,6 @@ use std::sync::Arc;
 use winit::window::Window;
 
 pub struct Gpu {
-    pub window: Arc<Window>,
     surface: wgpu::Surface<'static>, // the part of the window we draw into
     device: wgpu::Device,            // creates GPU resources
     queue: wgpu::Queue,              // sends work to the GPU
@@ -19,7 +18,7 @@ pub struct Gpu {
 
 impl Gpu {
     pub async fn new(window: Arc<Window>) -> Self {
-        // todo!()
+        // [x] todo!() => initialize wgpu and create the surface, adapter, device, queue, and config.
 
         // Start wgpu
         let instance = wgpu::Instance::default();
@@ -32,13 +31,14 @@ impl Gpu {
         // Pick a graphics adapter that can draw to this surface.
         let adapter = instance
             .request_adapter(&wgpu::RequestAdapterOptions {
-                power_preference: wgpu::PowerPreference::default(),
+                power_preference: wgpu::PowerPreference::HighPerformance,
                 compatible_surface: Some(&surface),
                 force_fallback_adapter: false,
                 apply_limit_buckets: false,
             })
             .await
             .expect("Failed to find a suitable graphics adapter");
+        println!("Using adapter: {}", adapter.get_info().name);
 
         // Open a connection to the adapter and get its command queue.
         let (device, queue) = adapter
@@ -58,7 +58,6 @@ impl Gpu {
         surface.configure(&device, &config);
 
         Self {
-            window,
             surface,
             device,
             queue,
@@ -67,7 +66,7 @@ impl Gpu {
     }
 
     pub fn resize(&mut self, width: u32, height: u32) {
-        // todo!() => wgpu requires non-zero surface dimensions.
+        // [x] todo!() => wgpu requires non-zero surface dimensions.
         if width == 0 || height == 0 {
             return;
         }
@@ -78,7 +77,7 @@ impl Gpu {
     }
 
     pub fn render(&mut self) {
-        //todo!()
+        // [x] todo!() => render a frame to the surface.
         /*
         get the next blank image from the surface
         start a list of commands
