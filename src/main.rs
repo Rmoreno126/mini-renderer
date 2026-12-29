@@ -15,14 +15,14 @@ struct App {
 impl ApplicationHandler for App {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
         // create the window and store it in self.window
-/*
-when winit says we can create a window:
-    settings = default window settings, with my title
-    window   = ask the event loop to create a window from settings
-               (if that fails, stop and show the error)
-    shared   = wrap window so other code can share it
-    save shared in this app's window field
-*/
+        /*
+        when winit says we can create a window:
+            settings = default window settings, with my title
+            window   = ask the event loop to create a window from settings
+                       (if that fails, stop and show the error)
+            shared   = wrap window so other code can share it
+            save shared in this app's window field
+        */
         let settings = Window::default_attributes().with_title("Mini Renderer");
         match event_loop.create_window(settings) {
             Ok(window) => {
