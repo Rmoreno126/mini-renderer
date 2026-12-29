@@ -10,6 +10,7 @@ mod gpu;
 #[derive(Default)]
 struct App {
     window: Option<Arc<Window>>, // None until winit says we can create it
+    gpu: Option<gpu::Gpu>, // None until we have a window and can initialize the GPU
 }
 
 impl ApplicationHandler for App {
@@ -34,11 +35,36 @@ impl ApplicationHandler for App {
                 event_loop.exit();
             }
         };
+
+        // Initialize the GPU if we have a window and haven't done so yet.
+        if self.gpu.is_none() {
+            if let Some(window) = &self.window {
+                let gpu = pollster::block_on(gpu::Gpu::new(window.clone()));
+                self.gpu = Some(gpu);
+            }
+        }
+
+        if let Some(window) = &self.window {
+            window.request_redraw();
+        }
     }
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
         match event {
             WindowEvent::CloseRequested => event_loop.exit(),
+            WindowEvent::RedrawRequested => {
+                if let Some(gpu) = &mut self.gpu {
+                    gpu.render();
+                }
+            }
+            WindowEvent::Resized(size) => {
+                if let Some(gpu) = &mut self.gpu {
+                    gpu.resize(size.width.max(1), size.height.max(1));
+                }
+                if let Some(window) = &self.window {
+                    window.request_redraw();
+                }
+            }
             _ => {}
         }
     }
@@ -46,7 +72,7 @@ impl ApplicationHandler for App {
 
 fn main() {
     env_logger::init();
-    // todo!("make an EventLoop and an App, then run the app")
+    // [x] todo!("make an EventLoop and an App, then run the app")
     let event_loop = EventLoop::new().unwrap();
     let mut app = App::default();
 
