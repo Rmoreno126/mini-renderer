@@ -59,7 +59,7 @@ impl ApplicationHandler for App {
             }
             WindowEvent::Resized(size) => {
                 if let Some(gpu) = &mut self.gpu {
-                    gpu.resize(size.width.max(1), size.height.max(1));
+                    gpu.resize(size.width, size.height);
                 }
                 if let Some(window) = &self.window {
                     window.request_redraw();
