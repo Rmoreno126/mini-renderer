@@ -5,6 +5,7 @@ use winit::{
     event_loop::{ActiveEventLoop, EventLoop},
     window::{Window, WindowId},
 };
+mod gpu;
 
 #[derive(Default)]
 struct App {
@@ -13,7 +14,7 @@ struct App {
 
 impl ApplicationHandler for App {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
-        // todo!("create the window and store it in self.window")
+        // create the window and store it in self.window
 /*
 when winit says we can create a window:
     settings = default window settings, with my title
@@ -26,14 +27,13 @@ when winit says we can create a window:
         match event_loop.create_window(settings) {
             Ok(window) => {
                 let shared = Arc::new(window);
-                self.window = Some(shared);            }
+                self.window = Some(shared);
+            }
             Err(err) => {
                 eprintln!("Failed to create window: {:?}", err);
                 event_loop.exit();
             }
         };
-        
-
     }
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
